@@ -1,5 +1,6 @@
 import { numberLocale, t } from '../i18n';
 import { Game, visualPosition } from './engine';
+import { HEIGHT, WIDTH } from './maze';
 import { Tile, type Point } from './types';
 
 export const COLORS = ['#ff797e', '#ad9cff', '#71edd8', '#ffc56e'];
@@ -11,7 +12,7 @@ export class Renderer {
   private scorePopups: { value: number; kind: 'power' | 'ghost' | 'fruit'; position: Point; born: number }[] = [];
   constructor(public canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
-    canvas.width = 560; canvas.height = 620;
+    canvas.width = WIDTH * TILE; canvas.height = HEIGHT * TILE;
     this.walls.width = canvas.width; this.walls.height = canvas.height;
   }
   showScorePopup(event: { value: number; kind: 'power' | 'ghost' | 'fruit'; position: Point }) {
@@ -19,7 +20,7 @@ export class Renderer {
   }
   private cacheWalls(game: Game) {
     const ctx = this.walls.getContext('2d')!, maze = game.maze;
-    ctx.clearRect(0, 0, 560, 620); ctx.fillStyle = '#090f1a'; ctx.fillRect(0, 0, 560, 620);
+    ctx.clearRect(0, 0, this.walls.width, this.walls.height); ctx.fillStyle = '#090f1a'; ctx.fillRect(0, 0, this.walls.width, this.walls.height);
     // Draw only exposed wall faces: adjoining tiles read as continuous neon rails.
     ctx.lineWidth = 1.2; ctx.strokeStyle = '#287178'; ctx.lineCap = 'round';
     ctx.shadowColor = '#36c8bd'; ctx.shadowBlur = 4;
@@ -42,7 +43,7 @@ export class Renderer {
   }
   draw(game: Game, time: number, attract = false) {
     if (this.cachedMaze !== game.maze) this.cacheWalls(game);
-    const ctx = this.ctx; ctx.clearRect(0, 0, 560, 620); ctx.drawImage(this.walls, 0, 0);
+    const ctx = this.ctx; ctx.clearRect(0, 0, this.canvas.width, this.canvas.height); ctx.drawImage(this.walls, 0, 0);
     ctx.fillStyle = '#a4baba';
     for (const k of game.maze.dots) {
       const [x, y] = k.split(',').map(Number); ctx.beginPath(); ctx.arc(x * TILE + 10, y * TILE + 10, 1.7, 0, Math.PI * 2); ctx.fill();
@@ -63,7 +64,7 @@ export class Renderer {
     this.player(player, game.player.dir, time, game.phase === 'dying' ? Math.max(0, game.phaseTime / 1.3) : 1);
     for (const g of game.ghosts) {
       let p = visualPosition(g, game.maze.width);
-      if (attract) p = [{ x: 11, y: 11 }, { x: 23, y: 7 }, { x: 4, y: 23 }, { x: 16, y: 21 }][g.id];
+      if (attract) p = [{ x: 11, y: 11 }, { x: 24, y: 9 }, { x: 5, y: 29 }, { x: 16, y: 27 }][g.id];
       const color = g.mode === 'frightened' ? (game.frightened < 2 && Math.sin(time * 15) > 0 ? '#f3f7f6' : '#467fe6') : COLORS[g.id];
       ctx.save(); ctx.translate(p.x * TILE + 10, p.y * TILE + 10 + Math.sin(time * 4 + g.id) * 1.3);
       if (g.mode !== 'eyes') {
@@ -98,7 +99,7 @@ export class Renderer {
     ctx.restore();
   }
   private banner(text: string) {
-    const ctx = this.ctx; ctx.fillStyle = '#080e18e8'; ctx.fillRect(90, 278, 380, 60);
-    ctx.fillStyle = '#eaff87'; ctx.textAlign = 'center'; ctx.font = '600 18px monospace'; ctx.fillText(text, 280, 315);
+    const ctx = this.ctx; ctx.fillStyle = '#080e18e8'; const top = this.canvas.height / 2 - 30; ctx.fillRect(90, top, 380, 60);
+    ctx.fillStyle = '#eaff87'; ctx.textAlign = 'center'; ctx.font = '600 18px monospace'; ctx.fillText(text, 280, top + 37);
   }
 }

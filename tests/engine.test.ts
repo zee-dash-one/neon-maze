@@ -12,8 +12,8 @@ describe('simulation', () => {
     tick(g, 2); expect(g.player.pos).toEqual({ x: 1, y: 1 }); expect(g.score).toBe(10);
   });
   it('buffers a turn until the next valid junction', () => {
-    const g = playing(); g.player.pos = { x: 13, y: 27 }; g.input('up');
-    tick(g, 1); expect(g.player.dir).toBe('up'); expect(g.player.pos.y).toBeLessThan(27);
+    const g = playing(); g.player.pos = { x: 13, y: 35 }; g.input('up');
+    tick(g, 1); expect(g.player.dir).toBe('up'); expect(g.player.pos.y).toBeLessThan(35);
   });
   it('wraps both tunnels and keeps doors closed to the player', () => {
     const g = playing();
@@ -21,8 +21,8 @@ describe('simulation', () => {
       expect(neighbor(g.maze, { x: 0, y }, 'left')).toEqual({ x: 27, y });
       expect(neighbor(g.maze, { x: 27, y }, 'right')).toEqual({ x: 0, y });
     }
-    expect(neighbor(g.maze, { x: 11, y: 16 }, 'right')).toBeNull();
-    expect(neighbor(g.maze, { x: 11, y: 16 }, 'right', true)).toEqual({ x: 12, y: 16 });
+    expect(neighbor(g.maze, { x: 11, y: 20 }, 'right')).toBeNull();
+    expect(neighbor(g.maze, { x: 11, y: 20 }, 'right', true)).toEqual({ x: 12, y: 20 });
   });
   it('freezes the entire simulation while paused', () => {
     const g = playing(); g.frightened = 5; g.togglePause(); const before = JSON.stringify(g);
@@ -36,7 +36,7 @@ describe('simulation', () => {
     tick(g, .02); expect(ghost.mode).toBe('eyes'); expect(g.score).toBe(250); expect(g.frightened).toBeGreaterThan(0);
     expect(popups).toContainEqual(expect.objectContaining({ value: 50, kind: 'power' }));
     expect(popups).toContainEqual(expect.objectContaining({ value: 200, kind: 'ghost' }));
-    ghost.pos = { x: 12, y: 16 }; ghost.next = { ...g.maze.house }; ghost.progress = .99; ghost.release = 0;
+    ghost.pos = { x: 12, y: 20 }; ghost.next = { ...g.maze.house }; ghost.progress = .99; ghost.release = 0;
     tick(g, .02); expect(ghost.mode).toBe('leaving'); expect(ghost.release).toBeGreaterThan(0);
   });
   it('deducts 10, 20, 40, 80 across deaths and ends only when the balance reaches zero', () => {
@@ -77,12 +77,32 @@ describe('simulation', () => {
   });
   it('spawns only two timed fruits per level and awards a collected fruit', () => {
     const g = playing(), popups: { value: number; kind: string }[] = []; g.onScorePopup = event => popups.push(event);
-    g.collected = 70; tick(g, .02); expect(g.fruitMilestones.size).toBe(1);
+    g.collected = 90; tick(g, .02); expect(g.fruitMilestones.size).toBe(1);
     // First fruit was collected immediately at the spawn.
     expect(g.score).toBeGreaterThanOrEqual(100); g.player.pos = { x: 1, y: 1 }; g.player.dir = 'up'; g.input('up');
     expect(popups.some(popup => popup.kind === 'fruit')).toBe(true);
-    g.collected = 170; tick(g, .02); expect(g.fruit).not.toBeNull(); tick(g, 13);
+    g.collected = 215; tick(g, .02); expect(g.fruit).not.toBeNull(); tick(g, 13);
     expect(g.fruit).toBeNull(); expect(g.fruitMilestones.size).toBe(2);
+  });
+  it('does not spawn fruit before each milestone', () => {
+    for (const [before, at] of [[89, 1], [214, 2]]) {
+      const g = playing(); g.maze.dots.clear(); if (at === 2) g.fruitMilestones.add(90);
+      g.collected = before; tick(g, .02); expect(g.fruitMilestones.size).toBe(at - 1);
+      g.collected = before + 1; tick(g, .02); expect(g.fruitMilestones.size).toBe(at);
+    }
+  });
+  it('releases every echo from the house and gives each a reachable scatter corner', () => {
+    const g = new Game(18); g.phase = 'playing'; g.player.pos = { x: 1, y: 1 };
+    const left = new Set<number>();
+    for (let i = 0; i < 60 * 12; i++) {
+      for (const ghost of g.ghosts) if (ghost.mode === 'normal') left.add(ghost.id);
+      g.deaths = 0; g.phase = 'playing'; g.player.pos = { x: 1, y: 1 }; g.update(1 / 60);
+      if (left.size === 4) break;
+    }
+    expect([...left].sort()).toEqual([0, 1, 2, 3]);
+    const corners = [0, 1, 2, 3].map(id => personalityTarget(id, g.maze, g.maze.spawn, 'left', g.maze.house, g.maze.house, true));
+    expect(corners).toEqual([{ x: 26, y: 1 }, { x: 1, y: 1 }, { x: 26, y: 37 }, { x: 1, y: 37 }]);
+    for (const corner of corners) expect(g.maze.tiles[corner.y][corner.x]).toBe(Tile.Floor);
   });
   it('cycles chase/scatter and pauses the cycle while frightened', () => {
     const g = playing(); expect(g.scatter).toBe(true); g.cycleTime = 8; expect(g.scatter).toBe(false);
@@ -127,9 +147,9 @@ describe('simulation', () => {
     const ghost = g.ghosts[0]; ghost.pos = { ...g.player.pos }; ghost.mode = 'frightened'; ghost.release = 100;
     tick(g, .02);
     expect(events.at(-1)).toMatchObject({ sequence: 2, kind: 'capture', powerId: 1, ghostId: 0 });
-    ghost.pos = { x: 12, y: 16 }; ghost.next = { ...g.maze.house }; ghost.progress = .99; ghost.release = 0;
+    ghost.pos = { x: 12, y: 20 }; ghost.next = { ...g.maze.house }; ghost.progress = .99; ghost.release = 0;
     tick(g, .02); expect(ghost.mode).toBe('leaving');
-    ghost.pos = { x: 12, y: 16 }; ghost.next = { x: 11, y: 16 }; ghost.progress = .99; ghost.release = 0;
+    ghost.pos = { x: 12, y: 20 }; ghost.next = { x: 11, y: 20 }; ghost.progress = .99; ghost.release = 0;
     tick(g, .02); expect(ghost.mode).toBe('frightened');
     expect(g.frightened).toBeGreaterThan(0);
   });

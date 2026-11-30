@@ -3,7 +3,7 @@ import { corridorBridges, flood, generateMaze, neighbors, validateMaze, walkable
 import { key, Tile, type Maze, type Point } from '../src/game/types';
 
 const sides = ({ x, y }: Point) => [{ x: x - 1, y }, { x: x + 1, y }, { x, y: y - 1 }, { x, y: y + 1 }];
-const inner = ({ x, y }: Point) => x > 0 && x < 27 && y > 0 && y < 30;
+const inner = ({ x, y }: Point) => x > 0 && x < 27 && y > 0 && y < 38;
 
 describe('procedural generator', () => {
   it('independently checks 1,200 seeds, including wall islands, bends, house and no dead ends', () => {
@@ -11,7 +11,7 @@ describe('procedural generator', () => {
     for (let seed = 0; seed < 1200; seed++) {
       const maze = generateMaze(seed), floors = flood(maze, maze.spawn), errors: string[] = [];
       expect(validateMaze(maze), `seed ${seed}`).toEqual([]);
-      expect([maze.width, maze.height]).toEqual([28, 31]);
+      expect([maze.width, maze.height]).toEqual([28, 39]);
       const checked = new Set<string>();
       for (let y = 0; y < maze.height; y++) for (let x = 0; x < maze.width; x++) {
         const tile = maze.tiles[y][x], p = { x, y };
@@ -31,18 +31,18 @@ describe('procedural generator', () => {
             if (component.length > 8) errors.push(`long wall ${key(p)}: ${component.length}`);
           }
         }
-        if (x < 27 && y < 30 && [p, { x: x + 1, y }, { x, y: y + 1 }, { x: x + 1, y: y + 1 }].every(n => walkable(maze, n))) errors.push(`2x2 ${key(p)}`);
+        if (x < 27 && y < 38 && [p, { x: x + 1, y }, { x, y: y + 1 }, { x: x + 1, y: y + 1 }].every(n => walkable(maze, n))) errors.push(`2x2 ${key(p)}`);
       }
       expect(errors, `seed ${seed}`).toEqual([]);
       expect(corridorBridges(maze), `seed ${seed}: single-entry region`).toEqual([]);
       const opens = maze.tiles.flatMap((row, y) => row[0] === Tile.Floor ? [y] : []);
-      expect(opens).toEqual(maze.tunnels); expect(opens).toHaveLength(2);
+      expect(opens).toEqual(maze.tunnels); expect(opens).toEqual([9, 29]);
       expect(maze.tiles[0].every(t => t === Tile.Wall)).toBe(true);
-      expect(maze.tiles[30].every(t => t === Tile.Wall)).toBe(true);
+      expect(maze.tiles[38].every(t => t === Tile.Wall)).toBe(true);
       const quadrants = new Set([...maze.powers].map(k => {
         const [x, y] = k.split(',').map(Number);
-        expect(Math.abs(x - 13) + Math.abs(y - 16)).toBeGreaterThanOrEqual(12);
-        return `${x < 14},${y < 15.5}`;
+        expect(Math.abs(x - 13) + Math.abs(y - 20)).toBeGreaterThanOrEqual(12);
+        return `${x < 14},${y < 19.5}`;
       }));
       expect(quadrants.size).toBe(4);
       expect(flood(maze, maze.spawn, true).has(key(maze.house))).toBe(true);

@@ -15,6 +15,8 @@ export interface AchievementEvent {
   powerId: number; ghostId: number | null;
 }
 export interface ScorePopupEvent { value: number; kind: 'power' | 'ghost' | 'fruit'; position: Point }
+// About 15% and 36% of an average screen.
+export const FRUIT_MILESTONES = [90, 215];
 // Linear, not compounded: exactly 1x at screen 1, 2x at screen 100.
 export const speedMultiplier = (level: number) => 1 + (Math.max(1, level) - 1) / 99;
 export const playerSpeed = (level: number) => 5.8 * speedMultiplier(level);
@@ -68,7 +70,7 @@ export class Game {
   resetActors() {
     this.player = actor(this.maze.spawn); this.queued = 'left';
     this.ghosts = Array.from({ length: 4 }, (_, id) => ({
-      ...actor({ x: id % 2 ? 14 : 13, y: 16 }), id, mode: 'leaving', release: .8 + id * 1.7,
+      ...actor({ x: id % 2 ? 14 : 13, y: this.maze.house.y }), id, mode: 'leaving', release: .8 + id * 1.7,
     }));
     this.frightened = 0; this.cycleTime = 0; this.phaseTime = 1.8;
   }
@@ -120,7 +122,7 @@ export class Game {
       const speed = (ghost.mode === 'eyes' ? 11 : ghost.mode === 'frightened' ? 3.2 : 5.8 * (.82 + ghost.id * .025)) * speedMultiplier(this.level);
       this.move(ghost, speed, dt, () => {
         const target = ghost.mode === 'eyes' ? this.maze.house : ghost.mode === 'leaving'
-          ? { x: ghost.id % 2 ? 16 : 11, y: 16 }
+          ? { x: ghost.id % 2 ? 16 : 11, y: this.maze.house.y }
           : personalityTarget(ghost.id, this.maze, this.player.pos, this.player.dir, ghost.pos, this.ghosts[0].pos, this.scatter);
         return chooseDirection(this.maze, ghost.pos, ghost.dir, target,
           ghost.mode === 'eyes' || ghost.mode === 'leaving', ghost.mode === 'frightened', this.rng);
@@ -165,7 +167,7 @@ export class Game {
       for (const g of this.ghosts) if (g.mode === 'normal' || g.mode === 'frightened') g.mode = 'frightened';
       this.onSound('power'); this.emitAchievement('power');
     }
-    for (const milestone of [70, 170]) if (this.collected >= milestone && !this.fruitMilestones.has(milestone)) {
+    for (const milestone of FRUIT_MILESTONES) if (this.collected >= milestone && !this.fruitMilestones.has(milestone)) {
       this.fruitMilestones.add(milestone); this.fruit = { pos: this.maze.spawn, time: 12 };
     }
     if (this.fruit && same(this.player.pos, this.fruit.pos)) {

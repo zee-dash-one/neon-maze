@@ -1,6 +1,8 @@
 import { DIRECTIONS, key, random, Tile, VECTOR, type Maze, type Point } from './types';
 
-export const WIDTH = 28, HEIGHT = 31;
+// Corridors sit on odd rows, so HEIGHT must be odd; the house sits on an even row.
+export const WIDTH = 28, HEIGHT = 39, HOUSE_Y = 20;
+const TUNNELS = [9, HEIGHT - 10];
 export const MAX_WALL_COMPONENT = 8;
 
 export function walkable(maze: Maze, p: Point, ghosts = false): boolean {
@@ -75,18 +77,18 @@ function candidate(seed: number): Maze {
   for (let y = 1; y < HEIGHT - 1; y++) for (let x = 1; x < WIDTH / 2; x++) {
     if (y % 2 === 1 || x < 12 && x % 2 === 1) tiles[y][x] = Tile.Floor;
   }
-  tiles[16][12] = Tile.Door; tiles[16][13] = Tile.House;
-  const tunnels = [7, 23];
+  tiles[HOUSE_Y][12] = Tile.Door; tiles[HOUSE_Y][13] = Tile.House;
+  const tunnels = [...TUNNELS];
   for (const y of tunnels) tiles[y][0] = Tile.Floor;
   for (let y = 0; y < HEIGHT; y++) for (let x = 0; x < WIDTH / 2; x++) tiles[y][WIDTH - 1 - x] = tiles[y][x];
   const maze: Maze = {
-    width: WIDTH, height: HEIGHT, seed, tiles, spawn: { x: 13, y: 27 },
-    house: { x: 13, y: 16 }, tunnels, dots: new Set(), powers: new Set(),
+    width: WIDTH, height: HEIGHT, seed, tiles, spawn: { x: 13, y: HEIGHT - 4 },
+    house: { x: 13, y: HOUSE_Y }, tunnels, dots: new Set(), powers: new Set(),
   };
   const edges: Point[] = [];
   // The inner perimeter remains a loop; only the actual frame is exempt.
   for (let y = 2; y < HEIGHT - 2; y++) for (let x = 2; x < 12; x++) {
-    if ((x + y) % 2 === 1 && !(x === 11 && y === 16)) edges.push({ x, y });
+    if ((x + y) % 2 === 1 && !(x === 11 && y === HOUSE_Y)) edges.push({ x, y });
   }
   for (let i = edges.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1)); [edges[i], edges[j]] = [edges[j], edges[i]];
@@ -104,7 +106,7 @@ function candidate(seed: number): Maze {
     if (tiles[y][x] === Tile.Floor) maze.dots.add(key({ x, y }));
   }
   // Choose one far-away node in each quadrant, symmetrically.
-  for (const y of [1 + 2 * Math.floor(rng() * 3), 25 + 2 * Math.floor(rng() * 3)]) {
+  for (const y of [1 + 2 * Math.floor(rng() * 3), HEIGHT - 6 + 2 * Math.floor(rng() * 3)]) {
     const x = 1 + 2 * Math.floor(rng() * 2);
     for (const px of [x, WIDTH - 1 - x]) {
       const k = key({ x: px, y }); maze.powers.add(k); maze.dots.delete(k);

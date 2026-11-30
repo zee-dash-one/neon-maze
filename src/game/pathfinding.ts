@@ -37,7 +37,8 @@ export function chooseDirection(maze: Maze, position: Point, current: Direction,
 
 export function personalityTarget(id: number, maze: Maze, player: Point, facing: Direction,
   ghost: Point, leader: Point, scatter: boolean): Point {
-  const corners = [{ x: 26, y: 1 }, { x: 1, y: 1 }, { x: 26, y: 29 }, { x: 1, y: 29 }];
+  const bottom = maze.height - 2;
+  const corners = [{ x: 26, y: 1 }, { x: 1, y: 1 }, { x: 26, y: bottom }, { x: 1, y: bottom }];
   if (scatter) return corners[id];
   const v = VECTOR[facing];
   if (id === 0) return player; // Trace: direct pursuit.

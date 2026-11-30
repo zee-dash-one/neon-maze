@@ -3,6 +3,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { Game, speedMultiplier, type RunResult } from './game/engine';
 import { achievementCopy, badgeSvg } from './achievements/catalog';
 import { AchievementTracker, type LocalAchievementState } from './achievements/tracker';
+import { HEIGHT, WIDTH } from './game/maze';
 import { Renderer, COLORS } from './game/renderer';
 import { DIRECTIONS, type Direction } from './game/types';
 import { numberLocale, t } from './i18n';
@@ -49,8 +50,9 @@ app.innerHTML = `
     <section class="cabinet" aria-label="${t.board}">
       <div class="hud"><div><span>${t.score}</span><strong id="score">000000</strong></div><div class="hud-level"><span>${t.level}</span><strong id="level">01</strong></div><div class="hud-level"><span>${t.cleared}</span><strong id="cleared">0</strong></div><div class="hud-deaths"><span>${t.deaths}</span><strong id="deaths">0</strong></div></div>
       <div class="run-stats"><span>${t.peak} <b id="peak">0</b></span><span>${t.nextPenalty} <b id="penalty">−10</b></span><span>${t.speed} <b id="speed">1.00×</b></span></div>
-      <div class="board-wrap"><canvas id="maze" tabindex="0" aria-label="${t.mazeLabel}"></canvas><div class="touch-stick" id="touch-stick" hidden><i></i></div><div class="pause-cover" id="pause-cover" hidden><span class="eyebrow">${t.pause.toUpperCase()}</span><h2>${t.paused}</h2><p>${t.pausedBody}</p><button class="primary" data-action="pause">${svg('play')}${t.resume}</button></div></div>
+      <div class="board-wrap"><canvas id="maze" tabindex="0" aria-label="${t.mazeLabel}"></canvas><div class="pause-cover" id="pause-cover" hidden><span class="eyebrow">${t.pause.toUpperCase()}</span><h2>${t.paused}</h2><p>${t.pausedBody}</p><button class="primary" data-action="pause">${svg('play')}${t.resume}</button></div></div>
       <div class="cabinet-bottom"><span><i class="status-dot"></i><span id="mode">${t.board}</span></span><span id="board-seed"></span><div class="cabinet-actions"><button class="icon-button" id="focus-button" data-action="fullscreen" aria-label="${t.focusMode}" hidden>${svg('fullscreen')}</button><button class="icon-button" id="pause-button" data-action="pause" aria-label="${t.pause}" hidden>${svg('pause')}</button></div></div>
+      <div class="touch-stick" id="touch-stick" hidden><i></i></div>
     </section>
     <aside class="rail">
       <div class="record-card" id="record-card"><span class="eyebrow">${t.yourRun}</span><div class="record-icon">${svg('trophy')}</div><div class="record-stats"><div><span class="micro" id="best-label">${t.localBest}</span><strong id="best">${format(deviceBest)}</strong></div><div><span class="micro">${t.currentRun}</span><strong id="current-run">0</strong></div></div><div id="account" class="account"></div></div>
@@ -65,13 +67,21 @@ app.innerHTML = `
 `;
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const canvas = $<HTMLCanvasElement>('#maze'), dialog = $<HTMLDialogElement>('#dialog'), renderer = new Renderer(canvas);
-const touchStick = $('#touch-stick');
-const controls = new Controls(canvas, settings, d => game.input(d), () => togglePause(), () => screen === 'game' && !dialog.open, state => {
+const touchStick = $('#touch-stick'), cabinet = $('.cabinet');
+// CSS derives every board proportion from the real maze dimensions.
+document.documentElement.style.setProperty('--maze-cols', String(WIDTH));
+document.documentElement.style.setProperty('--maze-rows', String(HEIGHT));
+const STICK_RADIUS = 33;
+const keepInside = (value: number, size: number) => Math.min(Math.max(value, STICK_RADIUS), size - STICK_RADIUS);
+// In focus mode the space around the maze also steers; outside it, only the maze.
+const steers = (target: EventTarget | null) => target === canvas || (target instanceof Element
+  && document.body.classList.contains('game-focus') && !target.closest('button, .pause-cover'));
+const controls = new Controls(cabinet, settings, d => game.input(d), () => togglePause(), () => screen === 'game' && !dialog.open, state => {
   touchStick.hidden = !state.active;
   if (!state.active) return;
-  touchStick.style.left = `${canvas.offsetLeft + state.x}px`; touchStick.style.top = `${canvas.offsetTop + state.y}px`;
+  touchStick.style.left = `${keepInside(state.x, cabinet.clientWidth)}px`; touchStick.style.top = `${keepInside(state.y, cabinet.clientHeight)}px`;
   touchStick.style.setProperty('--stick-x', `${state.dx}px`); touchStick.style.setProperty('--stick-y', `${state.dy}px`);
-});
+}, steers);
 let toastTimeout: ReturnType<typeof setTimeout>;
 function toast(message: string) {
   $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toastTimeout);

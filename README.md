@@ -28,11 +28,11 @@ On the Codex Windows environment, if pnpm shims are missing, use `node node_modu
 
 - Arrow keys or WASD; an early turn is buffered until a valid intersection. Keys are remappable in Settings, with two bindings per direction and conflict detection. P/Escape pause.
 - Default Gamepad API controls: D-pad or left stick, Start to pause; deadzone 0.35. Enable and status in Settings. Press a gamepad button so the browser can expose the device.
-- Touch uses a relative joystick built with `@use-gesture/vanilla`: press anywhere on the canvas to place its center, keep holding, and drag toward the desired direction. Release and press elsewhere to reposition it. The board footer also has a pause button.
-- Focus mode expands the cabinet to the full viewport. Desktop players can enter or leave it from the board footer; touch devices enter automatically when a run starts. In focus mode, achievement and synchronization notices become compact, translucent text in the top-right corner so they do not cover the maze.
+- Touch uses a relative joystick built with `@use-gesture/vanilla`: press anywhere on the maze, or around it in focus mode, to place its center, keep holding, and drag toward the desired direction. Release and press elsewhere to reposition it. The board footer also has a pause button.
+- Focus mode expands the cabinet to the full viewport. Desktop players can enter or leave it from the board footer; touch devices enter automatically when a run starts. In focus mode, achievement and synchronization notices become compact, translucent text; in portrait they use the area below the maze. The maze is never stretched: portrait keeps it at the top with the run information and at least 112 px below, landscape puts the information beside it. See [`docs/MAZE_39_ROWS.md`](docs/MAZE_39_ROWS.md).
 - No fixed life limit: each death deducts 10, 20, 40, 80, 160… points. The penalty doubles for the entire run, including across screens. Balance never goes negative; Game Over when a death leaves balance at zero. A new run resets balance, deaths, and screens cleared.
 - The HUD shows balance, current screen, screens cleared, deaths, peak balance, next penalty, and speed multiplier. Local high score and leaderboard use the **highest balance reached in the run**, because final balance is zero. They do not use gross points collected.
-- Pellets: 10 points; power pellets: 50; consecutive ghost captures: 200, 400, 800, 1,600. Fruit at 70 and 170 items collected: `min(100 × stage, 1,000)`, available for 12 seconds.
+- Pellets: 10 points; power pellets: 50; consecutive ghost captures: 200, 400, 800, 1,600. Fruit at 90 and 215 items collected: `min(100 × stage, 1,000)`, available for 12 seconds.
 - Feedback: achievements play a synthesized victory fanfare and appear in an animated corner popup at the exact qualifying game event; later server confirmation does not repeat the celebration. A successful server flush plays its own synthesized chime and shows a confirmation notice. Energy, fruit, and ghost captures show their `+value` floating above the player; small 10-point sparks stay visually quiet.
 - Linear speed: `1 + (screen - 1) / 99`. Screen 1 runs at 1× and screen 100 at exactly 2×, roughly +1.01% of base speed per screen, without compound interest. Player and ghosts (including frightened and eyes) share the same multiplier. There is no final screen or configured speed cap.
 - Power mode lasts 14 seconds; an echo returning home can re-enter frightened during that same orb, allowing the Phantom achievement tiers up to eight captures. Chase/scatter intervals stay the same. Adaptive substeps keep turns, collection, and collisions correct at high speed.
@@ -42,7 +42,7 @@ On the Codex Windows environment, if pnpm shims are missing, use `node node_modu
 
 | File | Responsibility |
 | --- | --- |
-| `src/game/maze.ts` | Symmetric 28×31 generator, flood fill, and validation |
+| `src/game/maze.ts` | Symmetric 28×39 generator, flood fill, and validation |
 | `src/game/engine.ts` | DOM-independent simulation, fixed 1/60 s step |
 | `src/game/pathfinding.ts` | BFS and targets for the four personalities |
 | `src/game/renderer.ts` | Canvas, original geometry, and wall cache |

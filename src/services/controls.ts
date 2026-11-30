@@ -11,15 +11,18 @@ export function directionFromMovement(x: number, y: number, deadZone = 14): Dire
 export class Controls {
   private gesture: DragGesture;
   private startDown = false;
+  private steering = false;
   capturing = false;
-  constructor(private canvas: HTMLCanvasElement, public settings: Settings,
+  constructor(private surface: HTMLElement, public settings: Settings,
     private direction: (direction: Direction) => void, private pause: () => void,
-    private isPlaying: () => boolean, private joystick: (state: JoystickState) => void = () => {}) {
+    private isPlaying: () => boolean, private joystick: (state: JoystickState) => void = () => {},
+    private accepts: (target: EventTarget | null) => boolean = () => true) {
     window.addEventListener('keydown', this.keydown);
-    this.gesture = new DragGesture(canvas, ({ movement: [x, y], xy: [clientX, clientY], first, last }) => {
-      if (!this.isPlaying()) { this.joystick({ active: false, x: 0, y: 0, dx: 0, dy: 0 }); return; }
-      const rect = canvas.getBoundingClientRect();
-      const centerX = clientX - rect.left - x, centerY = clientY - rect.top - y;
+    this.gesture = new DragGesture(surface, ({ movement: [x, y], initial: [startX, startY], first, last, event }) => {
+      if (first) this.steering = this.accepts(event.target);
+      if (!this.steering || !this.isPlaying()) { this.joystick({ active: false, x: 0, y: 0, dx: 0, dy: 0 }); return; }
+      const rect = this.surface.getBoundingClientRect();
+      const centerX = startX - rect.left - this.surface.clientLeft, centerY = startY - rect.top - this.surface.clientTop;
       const distance = Math.hypot(x, y), scale = distance > 32 ? 32 / distance : 1;
       this.joystick({ active: !last, x: centerX, y: centerY, dx: x * scale, dy: y * scale });
       if (first || last) return;
