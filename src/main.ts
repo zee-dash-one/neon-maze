@@ -82,6 +82,15 @@ const controls = new Controls(cabinet, settings, d => game.input(d), () => toggl
   touchStick.style.left = `${keepInside(state.x, cabinet.clientWidth)}px`; touchStick.style.top = `${keepInside(state.y, cabinet.clientHeight)}px`;
   touchStick.style.setProperty('--stick-x', `${state.dx}px`); touchStick.style.setProperty('--stick-y', `${state.dy}px`);
 }, steers);
+// Browsers drop the click of the first tap after a quick flick (it only stops the
+// fling), so the cabinet buttons act when the finger lifts on them.
+cabinet.addEventListener('touchend', event => {
+  const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button[data-action]') : null;
+  const point = event.changedTouches[0];
+  if (!button || button.disabled || !event.cancelable || !point) return;
+  if (!button.contains(document.elementFromPoint(point.clientX, point.clientY))) return;
+  event.preventDefault(); button.click();
+}, { passive: false });
 let toastTimeout: ReturnType<typeof setTimeout>;
 function toast(message: string) {
   $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toastTimeout);

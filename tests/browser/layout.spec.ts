@@ -103,3 +103,29 @@ test('the joystick art stays on screen when the touch starts at the edge', async
   expect(stick.y + stick.height).toBeLessThanOrEqual(viewport.height + .5);
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 });
+
+test('a mouse click on a button works right after a touch drag', async ({ page, context }) => {
+  const { viewport } = await play(page, 390, 844);
+  const touch = await context.newCDPSession(page), x = viewport.width / 2, y = viewport.height - 60;
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 40, y }] });
+  await expect(page.locator('#touch-stick')).toBeVisible();
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(page.locator('#touch-stick')).toBeHidden();
+  await page.locator('#pause-button').click();
+  await expect(page.getByText('Take a breath.')).toBeVisible();
+});
+
+test('the first tap after a quick flick pauses, and exactly once', async ({ page, context }) => {
+  const { viewport } = await play(page, 390, 844);
+  const touch = await context.newCDPSession(page), x = viewport.width / 2, y = viewport.height - 60;
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 40, y }] });
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(600);
+  for (const paused of [true, false, true]) {
+    await page.locator('#pause-button').tap();
+    await page.waitForTimeout(400);
+    await expect(page.getByText('Take a breath.')).toBeVisible({ visible: paused });
+  }
+});

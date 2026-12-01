@@ -18,6 +18,7 @@ export class Controls {
     private isPlaying: () => boolean, private joystick: (state: JoystickState) => void = () => {},
     private accepts: (target: EventTarget | null) => boolean = () => true) {
     window.addEventListener('keydown', this.keydown);
+    // Not filterTaps: it swallows the next click on any button inside the surface.
     this.gesture = new DragGesture(surface, ({ movement: [x, y], initial: [startX, startY], first, last, event }) => {
       if (first) this.steering = this.accepts(event.target);
       if (!this.steering || !this.isPlaying()) { this.joystick({ active: false, x: 0, y: 0, dx: 0, dy: 0 }); return; }
@@ -28,7 +29,7 @@ export class Controls {
       if (first || last) return;
       const next = directionFromMovement(x, y);
       if (next) this.direction(next);
-    }, { eventOptions: { passive: false }, filterTaps: true, pointer: { touch: true } });
+    }, { eventOptions: { passive: false }, threshold: 3, pointer: { touch: true } });
   }
   private keydown = (event: KeyboardEvent) => {
     if (this.capturing || !this.isPlaying() || event.ctrlKey || event.metaKey || event.altKey ||
