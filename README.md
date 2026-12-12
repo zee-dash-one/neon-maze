@@ -26,6 +26,8 @@ On the Codex Windows environment, if pnpm shims are missing, use `node node_modu
 
 ## How to play
 
+The planned mobile-first fullscreen redesign, fixed aspect-ratio rules, subtler touch joystick, and optional tilt controls are specified in [`docs/MOBILE_FULLSCREEN.md`](docs/MOBILE_FULLSCREEN.md). This document is a design plan only; the current implementation remains unchanged.
+
 - Arrow keys or WASD; an early turn is buffered until a valid intersection. Keys are remappable in Settings, with two bindings per direction and conflict detection. P/Escape pause.
 - Default Gamepad API controls: D-pad or left stick, Start to pause; deadzone 0.35. Enable and status in Settings. Press a gamepad button so the browser can expose the device.
 - Touch uses a relative joystick built with `@use-gesture/vanilla`: press anywhere on the maze, or around it in focus mode, to place its center, keep holding, and drag toward the desired direction. Release and press elsewhere to reposition it. The board footer also has a pause button.
