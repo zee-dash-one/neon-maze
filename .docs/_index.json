@@ -1,0 +1,321 @@
+{
+ "format": "zk-index/1",
+ "generator": "zk 0.1.0",
+ "root": "neon-maze",
+ "docs_dir": ".docs",
+ "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
+ "count": 7,
+ "tokens_total": 7735,
+ "tags": {
+  "achievements": ["neon-maze.achievements", "neon-maze.achievements-1", "neon-maze.achievements-2", "neon-maze.achievements-3"],
+  "mapa": ["neon-maze"],
+  "maze": ["neon-maze.maze-39-rows"],
+  "neon-maze": ["neon-maze", "neon-maze.achievements", "neon-maze.achievements-1", "neon-maze.achievements-2", "neon-maze.achievements-3", "neon-maze.maze-39-rows", "neon-maze.verification"],
+  "rows": ["neon-maze.maze-39-rows"],
+  "verification": ["neon-maze.verification"]
+ },
+ "docs": [
+  {
+   "id": "neon-maze",
+   "path": ".docs/INDEX.md",
+   "title": "neon-maze: mapa da documentação",
+   "summary": "Raiz da documentação do neon-maze: conquistas, o labirinto de 39 linhas e a verificação. Comece aqui.",
+   "kind": "index",
+   "status": "stable",
+   "tags": [
+    "mapa",
+    "neon-maze"
+   ],
+   "parent": null,
+   "children": ["neon-maze.achievements", "neon-maze.maze-39-rows", "neon-maze.verification"],
+   "updated": "2026-12-12",
+   "bytes": 933,
+   "tokens": 267,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 184,
+     "summary": "Documentação do jogo neon-maze. O README da raiz explica o jogo; aqui ficam as conquistas, o mapa do labirinto e o rote…"
+    }
+   ]
+  },
+  {
+   "id": "neon-maze.achievements",
+   "path": ".docs/ACHIEVEMENTS.md",
+   "title": "Conquistas — implementação",
+   "summary": "Status: implementado localmente na branch codex/achievements-plan.",
+   "kind": "index",
+   "status": "stable",
+   "tags": [
+    "neon-maze",
+    "achievements"
+   ],
+   "parent": "neon-maze",
+   "children": ["neon-maze.achievements-1", "neon-maze.achievements-2", "neon-maze.achievements-3"],
+   "updated": "2026-12-11",
+   "bytes": 1016,
+   "tokens": 291,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 82,
+     "summary": "Status: implementado localmente na branch codex/achievements-plan. As migrations 003_achievements.sql e 004_king_cron.s…"
+    },
+    {"anchor": "partes", "title": "Partes", "level": 2, "tokens": 128, "summary": "Parte Quando ler"}
+   ]
+  },
+  {
+   "id": "neon-maze.achievements-1",
+   "path": ".docs/ACHIEVEMENTS-1.md",
+   "title": "Conquistas — implementação (parte 1)",
+   "summary": "Parte 1 de Conquistas — implementação: Regras do produto.",
+   "kind": "reference",
+   "status": "stable",
+   "tags": [
+    "neon-maze",
+    "achievements"
+   ],
+   "parent": "neon-maze.achievements",
+   "children": [],
+   "updated": "2026-12-11",
+   "bytes": 1791,
+   "tokens": 512,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 32, "summary": "Parte 1 de 3 de Conquistas — implementação. Seções: Regras do produto."},
+    {
+     "anchor": "regras-do-produto",
+     "title": "Regras do produto",
+     "level": 2,
+     "tokens": 390,
+     "summary": "Conquistas pertencem ao usuário autenticado. Partidas como convidado continuam locais e não são convertidas em conquist…"
+    }
+   ]
+  },
+  {
+   "id": "neon-maze.achievements-2",
+   "path": ".docs/ACHIEVEMENTS-2.md",
+   "title": "Conquistas — implementação (parte 2)",
+   "summary": "Parte 2 de Conquistas — implementação: Catálogo revisado — 18 conquistas.",
+   "kind": "reference",
+   "status": "stable",
+   "tags": [
+    "neon-maze",
+    "achievements"
+   ],
+   "parent": "neon-maze.achievements",
+   "children": [],
+   "updated": "2026-12-11",
+   "bytes": 7427,
+   "tokens": 2122,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 37, "summary": "Parte 2 de 3 de Conquistas — implementação. Seções: Catálogo revisado — 18 conquistas."},
+    {
+     "anchor": "catálogo-revisado--18-conquistas",
+     "title": "Catálogo revisado — 18 conquistas",
+     "level": 2,
+     "tokens": 1989,
+     "summary": "As metas formam famílias de dificuldade e somam 18 insígnias. Cada nível tem seu próprio slug e prêmio, para que seja p…"
+    },
+    {
+     "anchor": "detalhes-que-evitam-interpretações-diferentes",
+     "title": "Detalhes que evitam interpretações diferentes",
+     "level": 3,
+     "tokens": 890,
+     "summary": "Ace Spirit: comparar o contador de mortes no início e no fim de cada tela; não exigir uma partida inteira sem mortes."
+    }
+   ]
+  },
+  {
+   "id": "neon-maze.achievements-3",
+   "path": ".docs/ACHIEVEMENTS-3.md",
+   "title": "Conquistas — implementação (parte 3)",
+   "summary": "Parte 3 de Conquistas — implementação: Configuração de metas; Dados e segurança no Supabase; Perfil e experiência; TODO de feedback de pontuação.",
+   "kind": "reference",
+   "status": "stable",
+   "tags": [
+    "neon-maze",
+    "achievements"
+   ],
+   "parent": "neon-maze.achievements",
+   "children": [],
+   "updated": "2026-12-11",
+   "bytes": 8041,
+   "tokens": 2298,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 74,
+     "summary": "Parte 3 de 3 de Conquistas — implementação. Seções: Configuração de metas; Dados e segurança no Supabase; Perfil e expe…"
+    },
+    {
+     "anchor": "configuração-de-metas",
+     "title": "Configuração de metas",
+     "level": 2,
+     "tokens": 201,
+     "summary": "Os números ajustáveis ficam em src/achievements/config.json. Cada slug pode declarar cleared, peak, tunnels, captures,…"
+    },
+    {"anchor": "dados-e-segurança-no-supabase", "title": "Dados e segurança no Supabase", "level": 2, "tokens": 893, "summary": "Implementado em 003_achievements.sql:"},
+    {
+     "anchor": "identidade-dos-checkpoints",
+     "title": "Identidade dos checkpoints",
+     "level": 3,
+     "tokens": 113,
+     "summary": "Cada melhoria de score recebe um submissionId próprio para a RPC existente, enquanto o run_id continua agrupando a part…"
+    },
+    {
+     "anchor": "perfil-e-experiência",
+     "title": "Perfil e experiência",
+     "level": 2,
+     "tokens": 350,
+     "summary": "Adicionar Profile à navegação para contas autenticadas. Para convidados, mostrar uma chamada simples para entrar com Go…"
+    },
+    {
+     "anchor": "todo-de-feedback-de-pontuação",
+     "title": "TODO de feedback de pontuação",
+     "level": 2,
+     "tokens": 184,
+     "summary": "[x] Ao atingir uma conquista no jogo, tocar imediatamente uma fanfarra sintetizada e mostrar no canto um popup com a in…"
+    },
+    {
+     "anchor": "arquivos-e-ativação",
+     "title": "Arquivos e ativação",
+     "level": 2,
+     "tokens": 219,
+     "summary": "Execute 003_achievements.sql no Supabase após as migrations 001/002. Em seguida, habilite Supabase Cron e execute 004_k…"
+    },
+    {
+     "anchor": "decisões-de-produto-adotadas",
+     "title": "Decisões de produto adotadas",
+     "level": 2,
+     "tokens": 261,
+     "summary": "King: 30 dias UTC consecutivos na liderança, com posse permanente depois da conquista. Um vencedor por mês não é exigid…"
+    }
+   ]
+  },
+  {
+   "id": "neon-maze.maze-39-rows",
+   "path": ".docs/MAZE_39_ROWS.md",
+   "title": "Labirinto de 39 linhas e layout sem distorção",
+   "summary": "Documento: Labirinto de 39 linhas e layout sem distorção.",
+   "kind": "reference",
+   "status": "stable",
+   "tags": [
+    "neon-maze",
+    "maze",
+    "rows"
+   ],
+   "parent": "neon-maze",
+   "children": [],
+   "updated": "2026-12-11",
+   "bytes": 3290,
+   "tokens": 940,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 53,
+     "summary": "Labirinto de 39 linhas e layout sem distorção Seções: Objetivo, Abordagens consideradas, Medição antes de alterar, Entr…"
+    },
+    {
+     "anchor": "objetivo",
+     "title": "Objetivo",
+     "level": 2,
+     "tokens": 83,
+     "summary": "Mais 8 linhas no labirinto (28×31 → 28×39), sem esticar. No celular em retrato, o tabuleiro encosta no topo e nas later…"
+    },
+    {"anchor": "abordagens-consideradas", "title": "Abordagens consideradas", "level": 2, "tokens": 108, "summary": "Só layout, com 31 linhas: não atende ao pedido de mais blocos."},
+    {
+     "anchor": "medição-antes-de-alterar",
+     "title": "Medição antes de alterar",
+     "level": 2,
+     "tokens": 96,
+     "summary": "Base e34afb1: pnpm check, pnpm build e pnpm test:browser passaram. Cópia parametrizada do gerador, 20.000 seeds por alt…"
+    },
+    {
+     "anchor": "entrega-1-layout",
+     "title": "Entrega 1: layout",
+     "level": 2,
+     "tokens": 146,
+     "summary": "Arquivos: src/style.css, src/main.ts, src/services/controls.ts, src/game/renderer.ts, tests/browser/layout.spec.ts."
+    },
+    {"anchor": "entrega-2-39-linhas", "title": "Entrega 2: 39 linhas", "level": 2, "tokens": 72, "summary": "Arquivos: src/game/{maze,engine,pathfinding,renderer}.ts, testes, README.md."},
+    {
+     "anchor": "testes",
+     "title": "Testes",
+     "level": 2,
+     "tokens": 87,
+     "summary": "Suíte completa antes, após a entrega 1 e após a 2. As regras do gerador e as 1.200 seeds não são afrouxadas. Navegador:…"
+    },
+    {"anchor": "riscos", "title": "Riscos", "level": 2, "tokens": 95, "summary": "Telas cerca de 27% mais longas; sem mortes fica mais difícil."},
+    {
+     "anchor": "rollback",
+     "title": "Rollback",
+     "level": 2,
+     "tokens": 47,
+     "summary": "Sem migration e sem mudança de dados. Reverter a entrega 2 devolve as 31 linhas e mantém a correção de layout; a 1 pode…"
+    },
+    {
+     "anchor": "relação-com-o-plano-mobile",
+     "title": "Relação com o plano mobile",
+     "level": 2,
+     "tokens": 67,
+     "summary": "docs/MOBILE_FULLSCREEN.md (ainda fora da main) propõe quadro 9:16 centralizado, infos no topo e toque só no canvas. Est…"
+    }
+   ]
+  },
+  {
+   "id": "neon-maze.verification",
+   "path": ".docs/VERIFICATION.md",
+   "title": "Verificação da entrega",
+   "summary": "Documento: Verificação da entrega.",
+   "kind": "reference",
+   "status": "stable",
+   "tags": [
+    "neon-maze",
+    "verification"
+   ],
+   "parent": "neon-maze",
+   "children": [],
+   "updated": "2026-12-11",
+   "bytes": 4565,
+   "tokens": 1305,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 51,
+     "summary": "Verificação da entrega Seções: Revisão das regras — 2 de outubro de 2026, Verificação inicial — 1 de outubro de 2026, D…"
+    },
+    {
+     "anchor": "revisão-das-regras--2-de-outubro-de-2026",
+     "title": "Revisão das regras — 2 de outubro de 2026",
+     "level": 2,
+     "tokens": 493,
+     "summary": "37 testes Vitest passaram, além de TypeScript e build PWA."
+    },
+    {
+     "anchor": "verificação-inicial--1-de-outubro-de-2026",
+     "title": "Verificação inicial — 1 de outubro de 2026",
+     "level": 2,
+     "tokens": 519,
+     "summary": "Verificado localmente em 1 de outubro de 2026."
+    },
+    {
+     "anchor": "dependências-externas-pendentes",
+     "title": "Dependências externas pendentes",
+     "level": 2,
+     "tokens": 172,
+     "summary": "OAuth Google real, envio ao Supabase hospedado, execução do GitHub Actions e deploy Cloudflare não foram executados: o…"
+    }
+   ]
+  }
+ ]
+}

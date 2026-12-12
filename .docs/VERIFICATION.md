@@ -1,4 +1,19 @@
+---
+id: neon-maze.verification
+title: "Verificação da entrega"
+summary: "Documento: Verificação da entrega."
+kind: reference
+tags: [neon-maze, verification]
+status: stable
+updated: 2026-12-11
+parent: neon-maze
+---
+
 # Verificação da entrega
+
+## Contexto
+
+Verificação da entrega Seções: Revisão das regras — 2 de outubro de 2026, Verificação inicial — 1 de outubro de 2026, Dependências externas pendentes.
 
 ## Revisão das regras — 2 de outubro de 2026
 

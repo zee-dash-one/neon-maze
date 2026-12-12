@@ -1,4 +1,19 @@
+---
+id: neon-maze.maze-39-rows
+title: "Labirinto de 39 linhas e layout sem distorção"
+summary: "Documento: Labirinto de 39 linhas e layout sem distorção."
+kind: reference
+tags: [neon-maze, maze, rows]
+status: stable
+updated: 2026-12-11
+parent: neon-maze
+---
+
 # Labirinto de 39 linhas e layout sem distorção
+
+## Contexto
+
+Labirinto de 39 linhas e layout sem distorção Seções: Objetivo, Abordagens consideradas, Medição antes de alterar, Entrega 1: layout, Entrega 2: 39 linhas, Testes.
 
 ## Objetivo
 
