@@ -1,0 +1,18 @@
+# Supabase project configuration for Neon Maze (remote project ref below).
+# Apply with: supabase link --project-ref dkvssplpzutabbbmgxou && supabase config push
+# Secrets are NEVER stored here: they are read from environment variables.
+project_id = "dkvssplpzutabbbmgxou"
+
+[auth]
+site_url = "https://neonmaze.zee-dash-one.workers.dev"
+additional_redirect_urls = [
+  "https://neonmaze.zee-dash-one.workers.dev/",
+  "http://127.0.0.1:5173/",
+  "http://127.0.0.1:4173/",
+]
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+skip_nonce_check = false
